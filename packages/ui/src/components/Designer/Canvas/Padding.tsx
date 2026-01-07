@@ -3,12 +3,13 @@ import type * as CSS from 'csstype';
 import { ZOOM, BasePdf, isBlankPdf } from '@pdfme/common';
 import { theme } from 'antd';
 
-const getPaddingStyle = (i: number, p: number, color: string): CSS.Properties => {
+const getPaddingStyle = (i: number, p: number, color: string, user_defined_styles: object): CSS.Properties => {
   const style: CSS.Properties = {
     position: 'absolute',
     background: color,
     opacity: 0.25,
     pointerEvents: 'none',
+    ...user_defined_styles,
   };
   switch (i) {
     case 0:
@@ -47,7 +48,7 @@ const Padding = ({ basePdf }: { basePdf: BasePdf }) => {
     <>
       {isBlankPdf(basePdf) &&
         basePdf.padding.map((p, i) => (
-          <div key={String(i)} style={getPaddingStyle(i, p, theme.useToken().token.colorError)} />
+          <div key={String(i)} style={getPaddingStyle(i, p, theme.useToken().token.paddingCanvasColor, theme.useToken().token.canvasPaddingAreaStyles)} />
         ))}
     </>
   );
