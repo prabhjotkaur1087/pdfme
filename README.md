@@ -106,3 +106,9 @@ We look forward to your contributions!
 ---
 
 pdfme is supported by [Devin AI](https://app.devin.ai/invite/KyOTXVPrlFl2TjcT) and [Greptile](https://app.greptile.com/signup?ref=MzgyNzgtMjQ1MTU=).
+
+
+# keep your form upto date
+git fetch upstream
+git checkout main   # or master
+git merge upstream/main
